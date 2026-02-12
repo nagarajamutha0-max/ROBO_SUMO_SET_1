@@ -1,0 +1,551 @@
+/* Global Reset & Fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+    /* Tech/Sci-fi look */
+}
+
+body {
+    background-color: #050505;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Effects */
+.background-fx {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Tekken-like abstract energetic background */
+    background: radial-gradient(circle at center, #1a0b0b 0%, #000000 100%);
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background-fx::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 100px,
+            rgba(255, 0, 0, 0.05) 100px,
+            rgba(255, 0, 0, 0.05) 200px);
+    animation: bg-spin 60s linear infinite;
+}
+
+@keyframes bg-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Main Layout */
+.main-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1400px;
+    height: 60vh;
+    position: relative;
+    z-index: 10;
+}
+
+/* Player Panels */
+.player-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+}
+
+.left-panel {
+    border-left: 5px solid #00d9ff;
+    /* Cyan for P1 */
+    box-shadow: -10px 0 30px rgba(0, 217, 255, 0.2);
+}
+
+.right-panel {
+    border-right: 5px solid #ff0055;
+    /* Magenta/Red for P2 */
+    box-shadow: 10px 0 30px rgba(255, 0, 85, 0.2);
+}
+
+.character-name {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px currentColor;
+    /* Glows with text color */
+}
+
+.left-panel .character-name {
+    color: #00d9ff;
+}
+
+.right-panel .character-name {
+    color: #ff0055;
+}
+
+.score-display {
+    font-family: 'Black Ops One', cursive;
+    /* Military/Stencil look */
+    font-size: 12rem;
+    line-height: 1;
+    position: relative;
+    user-select: none;
+}
+
+.score-value {
+    display: inline-block;
+}
+
+/* Round Lights */
+.rounds-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.round-light {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #333;
+    border: 2px solid #555;
+    box-shadow: inset 0 0 10px #000;
+    transition: all 0.3s ease;
+}
+
+.round-light.active {
+    background: #ffd700;
+    /* Gold Light */
+    box-shadow: 0 0 15px #ffd700, inset 0 0 5px #fff;
+    border-color: #fff;
+    transform: scale(1.1);
+}
+
+/* Timer */
+.round-timer {
+    font-size: 5rem;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+}
+
+/* VS / Center */
+.center-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+}
+
+.vs-badge {
+    font-family: 'Anton', sans-serif;
+    font-size: 4rem;
+    color: #ffd700;
+    font-style: italic;
+    text-shadow: 3px 3px 0px #000, 0 0 20px #ffd700;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Control Panel (Organizer) */
+.control-panel {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(20, 20, 20, 0.95);
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    z-index: 100;
+    transform: translateY(85%);
+    /* Hide mostly */
+    transition: transform 0.3s ease;
+}
+
+.control-panel:hover,
+.control-panel:active,
+.control-panel:focus-within {
+    transform: translateY(0);
+    /* Reveal on hover or input focus */
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group h3 {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+}
+
+/* Inputs */
+.name-input {
+    background: #111;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 8px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    width: 150px;
+}
+
+.name-input:focus {
+    border-color: #ffd700;
+    outline: none;
+}
+
+button {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    min-width: 100px;
+}
+
+button:hover {
+    background: #555;
+    border-color: #fff;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.score-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.main-controls button {
+    background: #d4a017;
+    color: #000;
+    border: none;
+    font-size: 1.1rem;
+    width: 180px;
+}
+
+.main-controls #btn-end {
+    background: #8b0000;
+    /* Dark red */
+    color: #fff;
+}
+
+/* Music Controls */
+.music-controls {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.music-controls label {
+    font-size: 0.7rem;
+    color: #00d9ff;
+    letter-spacing: 2px;
+}
+
+.music-controls input[type="range"] {
+    width: 80%;
+    accent-color: #00d9ff;
+    cursor: pointer;
+}
+
+#btn-music-mute {
+    background: #444;
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    width: 60%;
+}
+
+
+/* Animations & Effects */
+
+/* Score Change Impact */
+.score-pump {
+    animation: pump 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pump {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+        text-shadow: 0 0 30px currentColor;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Overlays */
+.overlay-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    /* Let clicks pass through */
+    z-index: 50;
+    perspective: 1000px;
+}
+
+.overlay-container.hidden {
+    display: none;
+}
+
+.overlay-text {
+    font-family: 'Anton', sans-serif;
+    font-size: 15vw;
+    /* Huge */
+    text-transform: uppercase;
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 4px #fff;
+    position: relative;
+    /* Tekken Fire effect */
+    background: linear-gradient(0deg, #ff8c00 0%, #ff0000 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255, 69, 0, 0.8));
+    animation: slam-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Video Overlay */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 40;
+    /* Above UI, below overlays */
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-overlay.hidden {
+    display: none;
+}
+
+.video-overlay video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Animation Classes applied by JS */
+.anim-round1::after {
+    content: "ROUND 1";
+}
+
+.anim-ready::after {
+    content: "READY";
+}
+
+.anim-fight::after {
+    content: "FIGHT";
+}
+
+.anim-ko::after {
+    content: "K.O.";
+}
+
+.anim-draw::after {
+    content: "DRAW";
+}
+
+.anim-gameover::after {
+    content: "GAME OVER";
+}
+
+.anim-ko {
+    font-size: 20vw;
+    -webkit-text-stroke: 8px #fff;
+    background: linear-gradient(180deg, #fff 10%, #ff0000 60%, #500000 100%);
+    -webkit-background-clip: text;
+}
+
+/* Winner Overlay Fix */
+.winner-announcement {
+    position: fixed;
+    /* Fixed to cover screen regardless of scroll/position */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    /* Highest priority */
+    animation: zoom-slam 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes zoom-slam {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.winner-announcement.hidden {
+    display: none;
+}
+
+#winner-name {
+    font-family: 'Anton', sans-serif;
+    /* Tall, impactful font */
+    font-size: 15vw;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.8;
+    margin-bottom: 10px;
+    z-index: 102;
+
+    /* Vibrant Metallic Gradient - More Gold/Yellow */
+    background: linear-gradient(to bottom, #fff7cc 10%, #ffd700 40%, #ffaa00 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #ffd700;
+    /* Fallback */
+
+    "/* Heavy Drop Shadow Outline (Simulates Stroke without eating the fill) */
+ text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+.wins-label {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 5vw;
+    letter-spacing: 1.2rem;
+    color: #00d9ff;
+    /* Electric Cyan for contrast */
+    font-style: italic;
+    text-transform: uppercase;
+    z-index: 102;
+
+    /* Clean tech look */
+    text-shadow: 2px 2px 0px #000;
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+}
+
+.shake {
+    animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-2px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(4px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-8px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(8px, 0, 0);
+    }
+}

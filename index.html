@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBO SUMO - TEKKEN STYLE SCOREBOARD</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="main-container">
+        <!-- Background Video/Effect -->
+        <div class="background-fx"></div>
+
+        <!-- INTRO VIDEO (Hidden by default) -->
+        <!-- USER: Replace 'src' with your video file. This plays when you click START MATCH. -->
+        <div id="intro-video-container" class="video-overlay hidden">
+            <!-- Corrected path with file protocol -->
+            <video id="intro-video"
+                src="file:///C:/Users/nagar/Downloads/Get Ready For The Next Battle from Tekken 7 - Sonny4546 (1080p, h264).mp4"
+                muted></video>
+            <!-- muted to allow autoplay usually, can unmute in JS -->
+        </div>
+
+        <!-- AUDIO ELEMENTS -->
+        <!-- USER: Audio files confirmed in folder -->
+        <audio id="audio-fight" src="file:///C:/Desktop/ROBO%20SUMO%20SCORE/FIGHT.MP3" preload="auto"></audio>
+        <audio id="audio-ko" src="file:///C:/Desktop/ROBO%20SUMO%20SCORE/K.O..MP3" preload="auto"></audio>
+        <audio id="audio-win" src="file:///C:/Desktop/ROBO%20SUMO%20SCORE/YOU%20WIN.MP3" preload="auto"></audio>
+        <audio id="audio-click" src="file:///C:/Desktop/ROBO%20SUMO%20SCORE/CLICK.mpeg" preload="auto"></audio>
+        <audio id="audio-gameover" src="file:///C:/Desktop/ROBO%20SUMO%20SCORE/GAME%20OVER.MP3" preload="auto"></audio>
+        <audio id="audio-draw" src="file:///C:/Desktop/ROBO%20SUMO%20SCORE/DRAW.MP3" preload="auto"></audio>
+
+        <!-- Scoreboard Display -->
+        <div class="scoreboard">
+            <!-- Left Player (P1) -->
+            <div class="player-panel left-panel" id="p1-panel">
+                <div class="character-name">PLAYER 1</div>
+                <!-- Round Lights P1 -->
+                <div class="rounds-container" id="p1-rounds">
+                    <div class="round-light"></div>
+                    <div class="round-light"></div>
+                    <div class="round-light"></div>
+                </div>
+                <div class="score-display">
+                    <span id="score-p1" class="score-value">0</span>
+                </div>
+            </div>
+
+            <!-- VS Center -->
+            <div class="center-panel">
+                <div class="vs-badge">VS</div>
+                <!-- Timer Removed -->
+            </div>
+
+            <!-- Right Player (P2) -->
+            <div class="player-panel right-panel" id="p2-panel">
+                <div class="character-name">PLAYER 2</div>
+                <!-- Round Lights P2 -->
+                <div class="rounds-container" id="p2-rounds">
+                    <div class="round-light"></div>
+                    <div class="round-light"></div>
+                    <div class="round-light"></div>
+                </div>
+                <div class="score-display">
+                    <span id="score-p2" class="score-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlays for Animations -->
+        <div id="overlay-container" class="overlay-container hidden">
+            <div id="overlay-text" class="overlay-text"></div>
+            <div id="winner-announcement" class="winner-announcement hidden">
+                <div id="winner-name">PLAYER 1</div>
+                <div class="wins-label">WINS</div>
+            </div>
+        </div>
+
+        <div id="fade-overlay" class="fade-overlay"></div>
+
+        <!-- Organizer Control Panel -->
+        <div class="control-panel">
+            <div class="control-group">
+                <h3>P1 CONTROL</h3>
+                <input type="text" id="p1-name-input" class="name-input" value="PLAYER 1" oninput="updateNames()">
+                <div class="score-buttons">
+                    <button onclick="changeScore('p1', 1)">+ POINT</button>
+                    <button onclick="changeScore('p1', -1)">- POINT</button>
+                </div>
+            </div>
+
+            <div class="control-group main-controls">
+                <h3>MATCH CONTROL</h3>
+                <button id="btn-start" onclick="startMatch()">START MATCH</button>
+                <button id="btn-end" onclick="endMatch()">END MATCH</button>
+                <div class="sub-controls">
+                    <button onclick="resetScores()">RESET</button>
+                    <button onclick="toggleAudio()" id="btn-audio">AUDIO: ON</button>
+                </div>
+                <!-- Music Controls -->
+                <div class="music-controls">
+                    <label>MUSIC VOL</label>
+                    <input type="range" id="music-volume" min="0" max="1" step="0.1" value="0.5">
+                    <button id="btn-music-mute" onclick="toggleMusicMute()">MUSIC: ON</button>
+                </div>
+            </div>
+
+            <!-- BG MUSIC AUDIO -->
+            <audio id="bg-music" src="file:///C:/Desktop/ROBO%20SUMO%20SCORE/BG_AUDIO.mpeg" loop preload="auto"></audio>
+
+            <div class="control-group">
+                <h3>P2 CONTROL</h3>
+                <input type="text" id="p2-name-input" class="name-input" value="PLAYER 2" oninput="updateNames()">
+                <div class="score-buttons">
+                    <button onclick="changeScore('p2', 1)">+ POINT</button>
+                    <button onclick="changeScore('p2', -1)">- POINT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
